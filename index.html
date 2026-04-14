@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROUP-2 | VCS To-Do List</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="main-title">To-Do List</h1>
+            
+            <div class="header-actions">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Repo Info Bar -->
+        <div class="repo-info-bar">
+            <div class="branch-badge">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                    <path fill-rule="evenodd" d="M11.75 2.5a.75.75 0 100-1.5.75.75 0 000 1.5zm-2.25-.75a2.25 2.25 0 113 2.122V6A2.5 2.5 0 0110 8.5H6v1.878a2.25 2.25 0 11-1.5 0V5.622a2.25 2.25 0 111.5 0v2.753h4A1 1 0 0011 7.375V3.872a2.25 2.25 0 01-1.5-2.122zM6 2.5a.75.75 0 100-1.5.75.75 0 000 1.5zM4.5 13.5a.75.75 0 111.5 0 .75.75 0 01-1.5 0z"></path>
+                </svg>
+                main
+            </div>
+            <div class="commit-count-badge" id="header-commit-count">0 commits</div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-section">
+            <div class="input-row main-input-row">
+                <input type="text" class="task-input" id="task-input" placeholder="What needs to be done?" autocomplete="off">
+                <button class="add-btn" id="add-btn">Add Task</button>
+            </div>
+            <div class="input-row options-row">
+                <select class="custom-select" id="task-category">
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                    <option value="Other">Other</option>
+                </select>
+                <select class="custom-select" id="task-priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+                <input type="date" class="custom-date" id="task-due-date">
+                <input type="time" class="custom-time" id="task-due-time">
+            </div>
+        </div>
+
+        <!-- Toolbar (Filters & Sorts) -->
+        <div class="toolbar">
+            <div class="filters" id="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div class="sort-container">
+                <div class="sorts">
+                    <label for="task-sort">Sort by:</label>
+                    <div class="select-wrapper">
+                        <select class="custom-select small-select" id="task-sort">
+                            <option value="none" selected>Date Added</option>
+                            <option value="priority">Priority</option>
+                            <option value="category">Category</option>
+                        </select>
+                        <span id="sort-indicator" class="sort-indicator"></span>
+                    </div>
+                </div>
+                <div id="sort-hint" class="sort-hint">Shows newest tasks first</div>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-container">
+            <div class="stats-text">
+                <span>Total: <b id="stat-total">0</b></span>
+                <span>Active: <b id="stat-active">0</b></span>
+                <span>Completed: <b id="stat-completed">0</b></span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <ul class="task-list" id="task-list"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+            <p>Your working directory is clean. No tasks found.</p>
+        </div>
+    </div>
+
+    <!-- Commit Panel -->
+    <div class="commit-panel" id="commit-panel">
+        <div class="commit-panel-header" id="commit-panel-toggle">
+            <div class="commit-panel-title">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10.896 2H8.75V1.352C8.75 1.056 8.526 0 7.626 0C6.726 0 6.5 1.056 6.5 1.352V2H4.354C3.604 2 3 2.604 3 3.354V12.646C3 13.396 3.604 14 4.354 14H10.896C11.646 14 12.25 13.396 12.25 12.646V3.354C12.25 2.604 11.646 2 10.896 2zM11 12.5H4.25V3.5H11V12.5zM6 5.5H9.25V6.5H6V5.5zM6 8.5H9.25V9.5H6V8.5z" clip-rule="evenodd"></path>
+                </svg>
+                Git Commit Log
+            </div>
+            <div class="toggle-icon">▲</div>
+        </div>
+        <div class="commit-list" id="commit-list"></div>
+    </div>
+
+    <!-- JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
